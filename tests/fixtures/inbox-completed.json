@@ -1,0 +1,13 @@
+{
+  "id": "inbox-17",
+  "status": "completed",
+  "source": {
+    "identifier": "PLT-9999",
+    "url": "https://linear.app/example/issue/PLT-9999/fixture-issue"
+  },
+  "review": {
+    "summary": "A webhook delivery arrived twice.",
+    "missing_information": ["Which deployment was affected?"],
+    "suggested_next_steps": ["Review the delivery logs."]
+  }
+}
