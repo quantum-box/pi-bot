@@ -1,0 +1,13 @@
+{
+  "preview_available": true,
+  "bots": [
+    { "id": "bot-reviewer", "name": "Issue Reviewer", "version": "revision-3" }
+  ],
+  "connections": [
+    {
+      "id": "conn-linear",
+      "name": "Linear Workspace",
+      "teams": [{ "id": "team-platform", "name": "Platform" }]
+    }
+  ]
+}
