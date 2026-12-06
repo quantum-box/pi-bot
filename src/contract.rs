@@ -83,6 +83,7 @@ pub enum StopReason {
     PermissionRevoked,
     BudgetExhausted,
     PreviewDisabled,
+    ReviewFailed,
     #[serde(other)]
     Unknown,
 }
