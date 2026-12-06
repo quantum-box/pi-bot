@@ -200,20 +200,28 @@ async fn a_stopped_item_never_prints_source_or_review_fields() {
 
 #[tokio::test]
 async fn a_failed_review_reports_the_failure_instead_of_an_unknown_reason() {
-    let server = MockServer::start().await;
-    let mut failed: serde_json::Value = serde_json::from_str(COMPLETED).unwrap();
-    failed["status"] = json!("stopped");
-    failed["stop_reason"] = json!("review_failed");
-    failed["review"] = serde_json::Value::Null;
-    Mock::given(method("GET"))
-        .and(path(format!("{INBOX}/inbox-17")))
-        .respond_with(ResponseTemplate::new(200).set_body_json(failed))
-        .expect(1)
-        .mount(&server)
-        .await;
-    let output = stdout(pi_bot(&server, &["inbox", "show", "inbox-17"]).await);
-    assert!(output.contains("The review failed in Tachyon."));
-    assert!(!output.contains("recognized stop reason"));
+    for (reason, expected) in [
+        ("review_failed", "The review failed in Tachyon."),
+        (
+            "goal_blocked",
+            "The review stopped in Tachyon without finishing.",
+        ),
+    ] {
+        let server = MockServer::start().await;
+        let mut failed: serde_json::Value = serde_json::from_str(COMPLETED).unwrap();
+        failed["status"] = json!("stopped");
+        failed["stop_reason"] = json!(reason);
+        failed["review"] = serde_json::Value::Null;
+        Mock::given(method("GET"))
+            .and(path(format!("{INBOX}/inbox-17")))
+            .respond_with(ResponseTemplate::new(200).set_body_json(failed))
+            .expect(1)
+            .mount(&server)
+            .await;
+        let output = stdout(pi_bot(&server, &["inbox", "show", "inbox-17"]).await);
+        assert!(output.contains(expected), "{reason}: {output}");
+        assert!(!output.contains("recognized stop reason"), "{reason}");
+    }
 }
 
 #[tokio::test]
