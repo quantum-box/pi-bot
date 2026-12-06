@@ -114,6 +114,7 @@ fn stop_reason(reason: StopReason) -> &'static str {
         StopReason::PermissionRevoked => "Access to this review was revoked.",
         StopReason::BudgetExhausted => "The run reached its budget limit.",
         StopReason::PreviewDisabled => "The pi-rs preview was disabled.",
+        StopReason::ReviewFailed => "The review failed in Tachyon. It will not be retried.",
         StopReason::Unknown => "Tachyon did not provide a recognized stop reason.",
     }
 }
